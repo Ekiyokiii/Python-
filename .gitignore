@@ -1,0 +1,23 @@
+# Python 环境和缓存
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 本地设置和敏感配置
+.vscode/
+.env
+.env.*
+!.env.example
+
+# 本地采集和生成文件
+logs/*
+!logs/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/database/*
+!data/database/.gitkeep
+dashboard/generated/*
+!dashboard/generated/.gitkeep
