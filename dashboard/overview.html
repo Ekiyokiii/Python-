@@ -33,10 +33,26 @@
 <body>
   <main>
     <h1>GitHub AI 开源项目概览</h1>
+    <p id="ws-status" role="status">WebSocket 测试需要通过本地服务打开。</p>
     <div class="charts">
       <iframe src="generated/star_top5.html" title="仓库 Star 前 5 名"></iframe>
       <iframe src="generated/language_distribution.html" title="仓库语言分布"></iframe>
     </div>
   </main>
+  <script>
+  if (location.protocol === "http:" || location.protocol === "https:") {
+    const status = document.querySelector("#ws-status");
+    const scheme = location.protocol === "https:" ? "wss" : "ws";
+    status.textContent = "正在连接 WebSocket…";
+
+    const socket = new WebSocket(`${scheme}://${location.host}/ws/test`);
+    socket.addEventListener("message", (event) => {
+      status.textContent = `收到后端消息：${event.data}`;
+    });
+    socket.addEventListener("error", () => {
+      status.textContent = "WebSocket 连接失败，请查看 Uvicorn 终端。";
+    });
+  }
+</script>
 </body>
 </html>
