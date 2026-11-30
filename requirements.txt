@@ -2,3 +2,5 @@ requests==2.34.2
 beautifulsoup4==4.15.0
 pandas==3.1.1
 pyecharts==2.1.0
+fastapi==0.165.0
+uvicorn==0.55.0
