@@ -1,6 +1,6 @@
 import pandas as pd
 
-sample = pd.read_csv("data/raw/offline_sample.csv", encoding="utf-8-sig")
+sample = pd.read_csv("data/processed/offline_sample_clean.csv", encoding="utf-8-sig")
 
 counts = sample["language"].fillna("未标注").value_counts()
 summary = counts.rename_axis("language").reset_index(name="count")
