@@ -42,3 +42,13 @@ Git 通过各目录的 `.gitkeep` 文件保留空目录。成员使用各自的 
 正式采集前，核实 GitHub 的 robots.txt、可接受使用政策和服务条款，并确认具体 URL、字段与请求频率符合规则。课程采集使用 requests 请求公开网页、Beautiful Soup 解析 HTML、Pandas 整理数据。遇到访问控制或规则存在疑义时暂停相应采集。
 
 首轮政策查阅和单页 HTML 检查见 [GitHub 网页数据源核查](reports/github-source-review.md)。
+
+## 用已保存的网页验证字段
+
+`spider/parse_sample.py` 读取本地主题页和一个对应的仓库首页，导出离线验证 CSV。在本机当前目录结构下，从项目根目录运行。
+
+```powershell
+.\.venv\Scripts\python.exe .\spider\parse_sample.py ..\..\work\ai-topic-inspection.html ..\..\work\ai-repo-inspection.html
+```
+
+预期在 `data/raw/offline_sample.csv` 产生 20 条样本。来源由 `source_topic_url` 和 `repo_url` 记录。详情字段仅从已保存的仓库首页补充。Issue 口径和仓库级许可证未核实，原始下载步骤也未记录精确采集时间，这三列保留为空。此文件用于核对字段，项目的正式采集轮次另行记录。

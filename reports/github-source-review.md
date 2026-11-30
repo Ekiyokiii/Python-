@@ -22,7 +22,7 @@
 | `open_issues` | 仓库首页 Issues 标签有计数，后续需抽查它与开放 Issue 列表的口径，并处理未启用 Issues 的仓库。 |
 | `created_at` | 仓库首页的页面内嵌结构数据含 `createdAt`。 |
 | `updated_at` | 主题卡片 `relative-time` 的 `datetime` 对应卡片的 Updated 字段。GitHub 的具体更新时间定义仍待核对。 |
-| `license` | 仓库首页显示许可证标签；许可证缺失、多许可证和自定义许可证的处理仍待抽查。 |
+| `license` | 样本 README 的表格中有 MIT 许可链接，仓库级许可证及其适用范围仍待核实。 |
 | `topics` | 主题卡片的 `a.topic-tag`。 |
 | `snapshot_time` | 由正式采集程序记录实际获取时间，建议使用带时区的 UTC。 |
 
