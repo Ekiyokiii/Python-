@@ -45,7 +45,7 @@
     const scheme = location.protocol === "https:" ? "wss" : "ws";
     status.textContent = "正在连接 WebSocket…";
 
-    const socket = new WebSocket(`${scheme}://${location.host}/ws/test`);
+    const socket = new WebSocket(`${scheme}://${location.host}/ws/replay`);
     socket.addEventListener("message", (event) => {
       status.textContent = `收到后端消息：${event.data}`;
     });
