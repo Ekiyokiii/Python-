@@ -1,9 +1,13 @@
+import argparse
 from pathlib import Path
 
 import pandas as pd
 
-source = Path("data/raw/offline_sample.csv")
-output = Path("data/processed/offline_sample_clean.csv")
+parser = argparse.ArgumentParser(description="清洗仓库样本 CSV")
+parser.add_argument("source", nargs="?", type=Path, default=Path("data/raw/offline_sample.csv"))
+parser.add_argument("--output", type=Path, default=Path("data/processed/offline_sample_clean.csv"))
+args = parser.parse_args()
+source, output = args.source, args.output
 data = pd.read_csv(source, encoding="utf-8-sig")
 original_count = len(data)
 
@@ -11,7 +15,8 @@ original_count = len(data)
 data["repo_url"] = data["repo_url"].astype("string").str.strip()
 data["language"] = data["language"].astype("string").str.strip().replace("", pd.NA)
 data = data.dropna(subset=["repo_url"])
-data = data.loc[data["repo_url"].ne("")].drop_duplicates(subset="repo_url").copy()
+data = data.loc[data["repo_url"].ne("")]
+data = data.loc[~data["repo_url"].str.casefold().duplicated()].copy()
 
 # 计数必须是非负整数。Int64 允许整数列保留空值。
 for column in ("stars", "forks", "open_issues"):

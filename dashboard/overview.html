@@ -16,9 +16,56 @@
       max-width: 1760px;
       margin: auto;
     }
+    .replay {
+      margin-bottom: 16px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #152846;
+      color: #f1f6ff;
+    }
+    .replay-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .replay h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .replay button {
+      padding: 8px 14px;
+      border: 1px solid #9ebeff;
+      border-radius: 6px;
+      background: #dbe8ff;
+      color: #172c4d;
+      font: inherit;
+      cursor: pointer;
+    }
+    .replay button:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+    .replay p {
+      margin: 12px 0 0;
+    }
+    .replay ol {
+      max-width: 38rem;
+      margin: 12px 0 0;
+      padding-inline-start: 2rem;
+    }
+    .replay ol:empty {
+      display: none;
+    }
+    .replay li {
+      padding: 5px 0;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
     .charts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 870px), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr));
       gap: 16px;
     }
     iframe {
@@ -33,26 +80,71 @@
 <body>
   <main>
     <h1>GitHub AI 开源项目概览</h1>
-    <p id="ws-status" role="status">WebSocket 测试需要通过本地服务打开。</p>
+    <p><a href="/trends">技术趋势分析</a> · <a href="/monitor">WebSocket 监控中心</a></p>
+    <section class="replay" aria-labelledby="replay-title">
+      <div class="replay-header">
+        <h2 id="replay-title">Star 排名 · 离线样本回放</h2>
+        <button id="ws-replay" type="button" disabled>重新播放</button>
+      </div>
+      <p id="ws-status" role="status">请通过本地服务打开页面以播放排名。</p>
+      <ol id="ws-rankings" aria-label="已收到的 Star 排名"></ol>
+    </section>
     <div class="charts">
       <iframe src="generated/star_top5.html" title="仓库 Star 前 5 名"></iframe>
       <iframe src="generated/language_distribution.html" title="仓库语言分布"></iframe>
+      <iframe src="generated/topic_coverage.html" title="技术方向样本覆盖"></iframe>
+      <iframe src="generated/topic_overlap.html" title="技术方向重叠"></iframe>
     </div>
   </main>
   <script>
-  if (location.protocol === "http:" || location.protocol === "https:") {
-    const status = document.querySelector("#ws-status");
-    const scheme = location.protocol === "https:" ? "wss" : "ws";
-    status.textContent = "正在连接 WebSocket…";
+    if (location.protocol === "http:" || location.protocol === "https:") {
+      const status = document.querySelector("#ws-status");
+      const rankings = document.querySelector("#ws-rankings");
+      const replayButton = document.querySelector("#ws-replay");
+      const scheme = location.protocol === "https:" ? "wss" : "ws";
+      const numberFormat = new Intl.NumberFormat("zh-CN");
 
-    const socket = new WebSocket(`${scheme}://${location.host}/ws/replay`);
-    socket.addEventListener("message", (event) => {
-      status.textContent = `收到后端消息：${event.data}`;
-    });
-    socket.addEventListener("error", () => {
-      status.textContent = "WebSocket 连接失败，请查看 Uvicorn 终端。";
-    });
-  }
-</script>
+      function playRankings() {
+        rankings.replaceChildren();
+        replayButton.disabled = true;
+        status.textContent = "正在连接 WebSocket…";
+        let finished = false;
+
+        const socket = new WebSocket(`${scheme}://${location.host}/ws/replay`);
+
+        socket.addEventListener("message", (event) => {
+          const message = JSON.parse(event.data);
+          if (message.type === "ranking") {
+            const item = document.createElement("li");
+            item.value = message.rank;
+            item.textContent = `${message.repo_name} · ${numberFormat.format(message.stars)} Stars`;
+            rankings.appendChild(item);
+            status.textContent = `正在回放，已收到 ${rankings.children.length} 条。`;
+          } else if (message.type === "complete") {
+            finished = true;
+            status.textContent = `离线样本回放完成，共 ${message.count} 条。`;
+          } else if (message.type === "error") {
+            finished = true;
+            status.textContent = message.message;
+          }
+        });
+
+        socket.addEventListener("error", () => {
+          finished = true;
+          status.textContent = "WebSocket 连接失败。请确认本地服务正在运行，再点「重新播放」。";
+        });
+
+        socket.addEventListener("close", () => {
+          if (!finished) {
+            status.textContent = "回放中断，可以点击「重新播放」。";
+          }
+          replayButton.disabled = false;
+        });
+      }
+
+      replayButton.addEventListener("click", playRankings);
+      playRankings();
+    }
+  </script>
 </body>
 </html>

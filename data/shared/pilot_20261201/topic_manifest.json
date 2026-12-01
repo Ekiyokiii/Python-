@@ -1,0 +1,74 @@
+{
+  "status": "complete",
+  "user_agent": "AIGitHubAnalyticsCoursePilot/1.0",
+  "started_at": "2026-12-01T08:39:49+00:00",
+  "pages": [
+    {
+      "topic_slug": "llm",
+      "url": "https://github.com/topics/llm",
+      "status": "collected",
+      "snapshot_time": "2026-12-01T08:39:56+00:00",
+      "html_file": "llm.html",
+      "rows": 20
+    },
+    {
+      "topic_slug": "machine-learning",
+      "url": "https://github.com/topics/machine-learning",
+      "status": "collected",
+      "snapshot_time": "2026-12-01T08:40:01+00:00",
+      "html_file": "machine-learning.html",
+      "rows": 20
+    },
+    {
+      "topic_slug": "deep-learning",
+      "url": "https://github.com/topics/deep-learning",
+      "status": "collected",
+      "snapshot_time": "2026-12-01T08:40:07+00:00",
+      "html_file": "deep-learning.html",
+      "rows": 20
+    },
+    {
+      "topic_slug": "computer-vision",
+      "url": "https://github.com/topics/computer-vision",
+      "status": "collected",
+      "snapshot_time": "2026-12-01T08:40:13+00:00",
+      "html_file": "computer-vision.html",
+      "rows": 20
+    },
+    {
+      "topic_slug": "natural-language-processing",
+      "url": "https://github.com/topics/natural-language-processing",
+      "status": "collected",
+      "snapshot_time": "2026-12-01T08:40:18+00:00",
+      "html_file": "natural-language-processing.html",
+      "rows": 20
+    },
+    {
+      "topic_slug": "generative-ai",
+      "url": "https://github.com/topics/generative-ai",
+      "status": "collected",
+      "snapshot_time": "2026-12-01T08:40:25+00:00",
+      "html_file": "generative-ai.html",
+      "rows": 20
+    },
+    {
+      "topic_slug": "ai-agents",
+      "url": "https://github.com/topics/ai-agents",
+      "status": "collected",
+      "snapshot_time": "2026-12-01T08:40:31+00:00",
+      "html_file": "ai-agents.html",
+      "rows": 20
+    },
+    {
+      "topic_slug": "speech-recognition",
+      "url": "https://github.com/topics/speech-recognition",
+      "status": "collected",
+      "snapshot_time": "2026-12-01T08:40:35+00:00",
+      "html_file": "speech-recognition.html",
+      "rows": 20
+    }
+  ],
+  "membership_count": 160,
+  "unique_repo_count": 117,
+  "error": null
+}

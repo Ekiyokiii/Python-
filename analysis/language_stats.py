@@ -1,6 +1,10 @@
+import argparse
+
 import pandas as pd
 
-sample = pd.read_csv("data/processed/offline_sample_clean.csv", encoding="utf-8-sig")
+parser = argparse.ArgumentParser(description="统计仓库主要语言")
+parser.add_argument("source", nargs="?", default="data/processed/offline_sample_clean.csv")
+sample = pd.read_csv(parser.parse_args().source, encoding="utf-8-sig")
 
 counts = sample["language"].fillna("未标注").value_counts()
 summary = counts.rename_axis("language").reset_index(name="count")

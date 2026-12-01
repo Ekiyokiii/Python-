@@ -70,12 +70,26 @@ def enrich_repo(rows, page):
 
         repo = payload.get("codeViewLayoutRoute", {}).get("repo", {})
         sidebar = payload.get("sidebarAbout", {})
+        if not isinstance(sidebar, dict):
+            continue
         created_at = repo.get("createdAt")
         forks = sidebar.get("forksCount")
+        stars = sidebar.get("stargazerCount")
         if isinstance(created_at, str) and created_at:
             row["created_at"] = created_at
         if type(forks) is int and forks >= 0:
             row["forks"] = forks
+        if type(stars) is int and stars >= 0:
+            row["detail_stars"] = stars
+        # 只使用 GitHub 仓库元数据中的许可证标识。
+        license_info = (sidebar.get("repo") or {}).get("license")
+        spdx_id = license_info.get("spdxId") if isinstance(license_info, dict) else None
+        if isinstance(spdx_id, str) and spdx_id.strip():
+            if spdx_id.upper() in {"NOASSERTION", "NONE"}:
+                row.setdefault("license_status", "unclassified")
+            else:
+                row["license"] = spdx_id
+                row["license_status"] = "identified"
 
 
 def main():

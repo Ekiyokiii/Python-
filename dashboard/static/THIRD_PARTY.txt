@@ -1,0 +1,10 @@
+Apache ECharts v6
+Source: https://github.com/apache/echarts
+Distribution: https://assets.pyecharts.org/assets/v6/echarts.min.js
+See ECHARTS-LICENSE.txt and ECHARTS-NOTICE.txt.
+
+echarts-wordcloud 2.1.0
+Source: https://github.com/ecomfe/echarts-wordcloud
+Distribution: https://assets.pyecharts.org/assets/v6/echarts-wordcloud.min.js
+The bundled file matches the distribution in the npm package declaring ISC.
+https://registry.npmjs.org/echarts-wordcloud/2.1.0

@@ -1,0 +1,91 @@
+{
+  "status": "complete",
+  "source_memberships": "data\\raw\\topic_pilot\\20261201T083949091340Z\\topic_memberships.csv",
+  "started_at": "2026-12-01T08:45:10+00:00",
+  "user_agent": "AIGitHubAnalyticsCoursePilot/1.0",
+  "selected": [
+    {
+      "repo_url": "https://github.com/affaan-m/ECC",
+      "topic_slug": "llm"
+    },
+    {
+      "repo_url": "https://github.com/tensorflow/tensorflow",
+      "topic_slug": "machine-learning"
+    },
+    {
+      "repo_url": "https://github.com/huggingface/transformers",
+      "topic_slug": "deep-learning"
+    },
+    {
+      "repo_url": "https://github.com/opencv/opencv",
+      "topic_slug": "computer-vision"
+    },
+    {
+      "repo_url": "https://github.com/rasbt/LLMs-from-scratch",
+      "topic_slug": "natural-language-processing"
+    },
+    {
+      "repo_url": "https://github.com/langflow-ai/langflow",
+      "topic_slug": "generative-ai"
+    },
+    {
+      "repo_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "topic_slug": "ai-agents"
+    },
+    {
+      "repo_url": "https://github.com/ggml-org/whisper.cpp",
+      "topic_slug": "speech-recognition"
+    }
+  ],
+  "pages": [
+    {
+      "repo_url": "https://github.com/affaan-m/ECC",
+      "topic_slug": "llm",
+      "status": "collected",
+      "html_file": "llm.html"
+    },
+    {
+      "repo_url": "https://github.com/tensorflow/tensorflow",
+      "topic_slug": "machine-learning",
+      "status": "collected",
+      "html_file": "machine-learning.html"
+    },
+    {
+      "repo_url": "https://github.com/huggingface/transformers",
+      "topic_slug": "deep-learning",
+      "status": "collected",
+      "html_file": "deep-learning.html"
+    },
+    {
+      "repo_url": "https://github.com/opencv/opencv",
+      "topic_slug": "computer-vision",
+      "status": "collected",
+      "html_file": "computer-vision.html"
+    },
+    {
+      "repo_url": "https://github.com/rasbt/LLMs-from-scratch",
+      "topic_slug": "natural-language-processing",
+      "status": "collected",
+      "html_file": "natural-language-processing.html"
+    },
+    {
+      "repo_url": "https://github.com/langflow-ai/langflow",
+      "topic_slug": "generative-ai",
+      "status": "collected",
+      "html_file": "generative-ai.html"
+    },
+    {
+      "repo_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "topic_slug": "ai-agents",
+      "status": "collected",
+      "html_file": "ai-agents.html"
+    },
+    {
+      "repo_url": "https://github.com/ggml-org/whisper.cpp",
+      "topic_slug": "speech-recognition",
+      "status": "collected",
+      "html_file": "speech-recognition.html"
+    }
+  ],
+  "error": null
+}

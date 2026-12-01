@@ -1,0 +1,9 @@
+﻿repo_url,topic_slug,forks,created_at,detail_snapshot_time,html_file,license,license_status,stars,snapshot_time
+https://github.com/affaan-m/ECC,llm,46075,2026-01-18T00:51:51.000Z,2026-12-01T08:45:16+00:00,llm.html,MIT,identified,313930,2026-12-01T08:45:16+00:00
+https://github.com/tensorflow/tensorflow,machine-learning,77308,2015-11-07T01:19:20.000Z,2026-12-01T08:45:21+00:00,machine-learning.html,Apache-2.0,identified,201895,2026-12-01T08:45:21+00:00
+https://github.com/huggingface/transformers,deep-learning,35359,2018-10-29T13:56:00.000Z,2026-12-01T08:45:25+00:00,deep-learning.html,Apache-2.0,identified,169454,2026-12-01T08:45:25+00:00
+https://github.com/opencv/opencv,computer-vision,57141,2012-07-19T09:40:17.000Z,2026-12-01T08:45:31+00:00,computer-vision.html,Apache-2.0,identified,91788,2026-12-01T08:45:31+00:00
+https://github.com/rasbt/LLMs-from-scratch,natural-language-processing,16899,2023-07-23T18:15:57.000Z,2026-12-01T08:45:36+00:00,natural-language-processing.html,,unclassified,109371,2026-12-01T08:45:36+00:00
+https://github.com/langflow-ai/langflow,generative-ai,10474,2023-02-08T22:28:03.000Z,2026-12-01T08:45:40+00:00,generative-ai.html,MIT,identified,157053,2026-12-01T08:45:40+00:00
+https://github.com/deepseek-ai/deepseek-harness,ai-agents,36236,2026-08-13T11:56:32.000Z,2026-12-01T08:45:44+00:00,ai-agents.html,MIT,identified,289463,2026-12-01T08:45:44+00:00
+https://github.com/ggml-org/whisper.cpp,speech-recognition,6378,2022-09-25T18:26:37.000Z,2026-12-01T08:45:48+00:00,speech-recognition.html,MIT,identified,55732,2026-12-01T08:45:48+00:00

@@ -27,3 +27,19 @@
 | `snapshot_time` | 由正式采集程序记录实际获取时间，建议使用带时区的 UTC。 |
 
 页面内嵌结构数据随仓库首页 HTML 返回。分页可达性、各主题覆盖范围、字段普适性与采样偏差需要进一步检查。此次结构检查未生成采集 CSV，也未计入 T1 或 T2。
+
+## 八主题首页试采
+
+2026 年 12 月 1 日，使用 Requests 和 Beautiful Soup 串行采集了 8 个主题首页。按每页的默认排序取得 160 条仓库与主题的对应记录，按仓库 URL 去重后有 117 个仓库，其中 29 个出现在多个主题页。原始 HTML、UTC 采集时间和两份 CSV 保存在 `data/raw/topic_pilot/20261201T083949091340Z/`。
+
+从大语言模型、计算机视觉与语音识别三个主题各抽查首条，仓库链接和 Star 数与保存的 HTML 一致。去重表中有 7 条主要语言缺失。此次试采仅访问主题首页，Fork、开放 Issue、创建时间和许可证均保留为空。该批次用于验证采样和字段覆盖，正式 T1 和 T2 另行记录。
+
+## 仓库首页详情试采
+
+2026 年 12 月 1 日，从上述主题归属表按主题顺序各选一个此前未选中的仓库，采集了 8 个公开仓库首页。8 个首页均含精确的 `forksCount` 和 `createdAt`。抽查了 TensorFlow、OpenCV 和 Whisper.cpp，导出值与保存的 HTML 一致。样本按主题页顺序选取，字段覆盖率仅反映这 8 个被选中的仓库。
+
+原始 HTML、详情 CSV 与运行记录保存在 `data/raw/detail_pilot/20261201T084510837785Z/`。详情表单独记录 `detail_snapshot_time`，可通过 `repo_url` 与主题表匹配。
+
+复查上述 8 个已保存的仓库首页，7 个提供了 GitHub 识别的仓库许可证标识，其中 MIT 4 个、Apache-2.0 3 个。另 1 个返回 `NOASSERTION`，许可证留空，并在详情表中标为 `unclassified`。复核表位于 `data/processed/repository_details_20261201_checked.csv`。许可证列表示 GitHub 的识别结果，具体文件的许可范围可能不同。[GitHub 许可证识别说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+
+开放 Issue 暂留空。样本中有页面使用缩写（OpenCV 显示 `2.6k`），也有页面未显示 Issues 标签。现有证据不足以为所有样本确定精确、统一的开放 Issue 数。
