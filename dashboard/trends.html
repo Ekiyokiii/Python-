@@ -10,7 +10,7 @@
   <main>
     <nav><a href="/">项目概览</a><a href="/monitor">监控中心</a></nav>
     <h1>AI 技术趋势分析</h1>
-    <p>数据来自 GitHub 主题首页试采。创建年份、许可证与 Fork 分析使用有详情记录的仓库。</p>
+    <p>数据来自已保存的 GitHub 采集批次。创建年份、许可证与 Fork 分析使用有详情记录的仓库。</p>
     <section id="study" aria-label="字段覆盖情况"></section>
     <section class="panel" aria-labelledby="filter-title">
       <h2 id="filter-title">仓库样本筛选</h2>
@@ -21,7 +21,9 @@
         <label>更新时间止 <input id="end-date" type="date"></label>
       </div>
       <p id="filter-count" role="status"></p>
-      <ol id="filtered-repos"></ol>
+      <h3>筛选结果的 Star 排名</h3>
+      <ol id="filtered-repos" class="ranking"></ol>
+      <p id="filter-empty" hidden></p>
     </section>
     <section class="grid" aria-label="趋势图">
       <iframe src="/generated/creation_trend.html" title="样本仓库创建年份"></iframe>
@@ -33,7 +35,12 @@
     </section>
     <section class="panel">
       <h2>两期对比</h2>
-      <p id="comparison-status">当前展示单批试采。两期差值需要在不同日期对同一批仓库实际观测。</p>
+      <p id="comparison-status">当前展示单批数据。两期差值需要在不同日期对同一批仓库实际观测。</p>
+      <table id="comparison-table" hidden>
+        <caption>配对仓库中 Star 增长最多的项目</caption>
+        <thead><tr><th scope="col">仓库</th><th scope="col">首批 Star</th><th scope="col">后续 Star</th><th scope="col">增加</th></tr></thead>
+        <tbody></tbody>
+      </table>
     </section>
   </main>
   <script>
@@ -59,6 +66,14 @@
           "成功匹配 " + result.matched + " 个仓库，其中 " + result.stars_comparable
           + " 个可比较 Star、" + result.forks_comparable + " 个可比较 Fork。"
           + "仅基线 " + result.baseline_only + " 个， 仅后续期 " + result.followup_only + " 个。";
+        const table = document.querySelector("#comparison-table");
+        for (const gain of result.top_star_gains) {
+          const row = table.tBodies[0].insertRow();
+          for (const value of [gain.repository, gain.baseline, gain.followup, gain.change]) {
+            row.insertCell().textContent = value.toLocaleString("zh-CN");
+          }
+        }
+        table.hidden = !result.top_star_gains.length;
       }
     }).catch(() => {});
   </script>

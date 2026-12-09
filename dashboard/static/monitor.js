@@ -8,9 +8,11 @@ const axis = [];
 const stars = [];
 const forks = [];
 const average = [];
+let pendingFrame = 0;
 
 chart.setOption({
   backgroundColor: "#111e36",
+  animationDurationUpdate: 300,
   tooltip: { trigger: "axis" },
   legend: { data: ["Stars", "Forks", "Star 滑动平均"] },
   xAxis: { type: "category", name: "回放顺序" },
@@ -29,9 +31,14 @@ function showPoint(event) {
   stars.push(event.stars);
   forks.push(event.forks);
   average.push(event.stats.mean_stars);
-  chart.setOption({ xAxis: { data: axis }, series: [
-    { data: stars }, { data: forks }, { data: average }
-  ] });
+  if (!pendingFrame) {
+    pendingFrame = requestAnimationFrame(() => {
+      pendingFrame = 0;
+      chart.setOption({ xAxis: { data: axis }, series: [
+        { data: stars }, { data: forks }, { data: average }
+      ] });
+    });
+  }
   metrics.textContent = `已收到 ${event.stats.count} 条 · ${event.stats.tps} TPS · Star 滑动平均 ${event.stats.mean_stars}`;
   if (event.stats.anomaly) {
     anomalies.textContent = `回放异常提示：${event.repo_name} 的 Star 数偏离此前窗口。`;
@@ -39,6 +46,8 @@ function showPoint(event) {
 }
 
 function connect() {
+  cancelAnimationFrame(pendingFrame);
+  pendingFrame = 0;
   axis.length = stars.length = forks.length = average.length = 0;
   chart.setOption({ xAxis: { data: [] }, series: [{data: []}, {data: []}, {data: []}] });
   metrics.textContent = anomalies.textContent = "";

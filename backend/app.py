@@ -66,13 +66,24 @@ def comparison_summary():
     with comparison.open(encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
     matched = [row for row in rows if row["match_status"] == "both"]
+    star_rows = [row for row in matched if row["stars_delta"]]
+    largest_gains = sorted(star_rows, key=lambda row: int(row["stars_delta"]), reverse=True)
     return {
         "available": True,
         "matched": len(matched),
         "baseline_only": sum(row["match_status"] == "left_only" for row in rows),
         "followup_only": sum(row["match_status"] == "right_only" for row in rows),
-        "stars_comparable": sum(bool(row["stars_delta"]) for row in matched),
+        "stars_comparable": len(star_rows),
         "forks_comparable": sum(bool(row["forks_delta"]) for row in matched),
+        "top_star_gains": [
+            {
+                "repository": row["repo_key"].removeprefix("https://github.com/"),
+                "baseline": int(row["stars_t1"]),
+                "followup": int(row["stars_t2"]),
+                "change": int(row["stars_delta"]),
+            }
+            for row in largest_gains if int(row["stars_delta"]) > 0
+        ][:5],
     }
 
 

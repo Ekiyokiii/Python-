@@ -81,6 +81,16 @@
   <main>
     <h1>GitHub AI 开源项目概览</h1>
     <p><a href="/trends">技术趋势分析</a> · <a href="/monitor">WebSocket 监控中心</a></p>
+    <p id="overview-metrics" aria-live="polite"></p>
+    <script>
+      fetch("/api/study").then(response => {
+        if (!response.ok) throw new Error();
+        return response.json();
+      }).then(data => {
+        document.querySelector("#overview-metrics").textContent =
+          `去重仓库 ${data.repositories.toLocaleString("zh-CN")}，采集前 30 天更新 ${data.active_30_days.toLocaleString("zh-CN")}，有创建日期的仓库 ${data.created_count}`;
+      }).catch(() => {});
+    </script>
     <section class="replay" aria-labelledby="replay-title">
       <div class="replay-header">
         <h2 id="replay-title">Star 排名 · 离线样本回放</h2>

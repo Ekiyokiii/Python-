@@ -21,7 +21,7 @@ if args.pilot:
     if not source.is_file() or not memberships.is_file():
         parser.error("试采批次应包含 repositories.csv 和 topic_memberships.csv。")
     cleaned = Path("data/processed/topic_pilot_clean.csv")
-    source_label = "GitHub 主题首页试采"
+    source_label = "GitHub 主题采集"
 else:
     if not args.topic_html or not args.repo_html:
         parser.error("请提供两个本地 HTML 路径，或用 --pilot 指定试采批次。")

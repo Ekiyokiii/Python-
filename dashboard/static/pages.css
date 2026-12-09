@@ -19,5 +19,13 @@ button { padding: 7px 15px; font: inherit; cursor: pointer; margin-right: 8px; }
 button:disabled { cursor: default; }
 .filters { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
 .filters :is(select, input) { font: inherit; padding: 4px; }
-#filtered-repos { columns: 2 230px; margin: 0; padding-inline-start: 1.6rem; }
-#filtered-repos li { break-inside: avoid; overflow-wrap: anywhere; }
+.ranking { margin: 0; padding-inline-start: 1.6rem; }
+.ranking li { margin: 0 0 10px; overflow-wrap: anywhere; }
+.ranking-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ranking-value { flex: none; font-variant-numeric: tabular-nums; }
+.ranking-track { height: 8px; margin-top: 3px; background: #111e36; border-radius: 5px; }
+.ranking-bar { display: block; height: 100%; background: #7ad8d1; border-radius: inherit; }
+#comparison-table { width: 100%; border-collapse: collapse; }
+#comparison-table caption { text-align: left; font-weight: bold; }
+#comparison-table :is(th, td) { padding: 6px; border-bottom: 1px solid #446080; text-align: right; }
+#comparison-table :is(th, td):first-child { text-align: left; overflow-wrap: anywhere; }
