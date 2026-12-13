@@ -1,0 +1,36 @@
+﻿主要语言,仓库数,占比（%）
+Python,961,48.05
+TypeScript,202,10.1
+Jupyter Notebook,183,9.15
+未标注,182,9.1
+C++,96,4.8
+Rust,71,3.55
+JavaScript,62,3.1
+Go,55,2.75
+HTML,24,1.2
+Java,23,1.15
+C,21,1.05
+C#,20,1.0
+Shell,18,0.9
+Swift,18,0.9
+Kotlin,10,0.5
+TeX,6,0.3
+Ruby,6,0.3
+Dart,5,0.25
+MDX,4,0.2
+Lua,4,0.2
+PHP,4,0.2
+MATLAB,3,0.15
+CSS,3,0.15
+R,3,0.15
+Astro,3,0.15
+Julia,2,0.1
+Cuda,2,0.1
+Objective-C,2,0.1
+Svelte,1,0.05
+Mojo,1,0.05
+Scala,1,0.05
+Markdown,1,0.05
+Visual Basic 6.0,1,0.05
+Dockerfile,1,0.05
+Vue,1,0.05
