@@ -2,6 +2,15 @@
 
 Python 课程大作业。项目从 8 个 GitHub AI 主题采集公开仓库信息，用 Pandas 清洗，用 Pyecharts 和 FastAPI 展示图表，并通过 WebSocket 回放已保存的排名数据。
 
+## 第四周组会
+
+- [四人讲稿](reports/第四周/第四周组会_四人讲稿.txt) · [运行说明](reports/第四周/第四周验收与运行.md) · [课堂大屏运行包](reports/第四周/第四周大屏运行包.zip)
+- [直接查看课堂数据](https://kaiyuan-maibo.deed.page/full/#home?period=week2_20261206%3Apractice_2000&metric=stars)
+
+课堂链接已选中 12 月 6 日至 7 日的记录，打开后应看到 **2,000 个仓库**。先选 Python，再选大模型（llm），匹配数会依次变为 **961** 和 **151**。线上页面与课堂版布局不同，按讲稿逐步演示时建议使用上面的运行包。
+
+日常浏览可打开[轻量首页](https://kaiyuan-maibo.deed.page/)或[完整分析](https://kaiyuan-maibo.deed.page/full/)。在线榜会尝试更新数据，汇报时请用固定批次。
+
 ## 下载与运行
 
 1. 下载[最终提交包 ZIP](reports/期末/Python大作业_最终提交包.zip)，完整解压，再进入解压后的 AI_GitHub_Analytics 文件夹。
