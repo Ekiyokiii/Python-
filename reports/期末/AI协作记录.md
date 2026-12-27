@@ -20,4 +20,8 @@
 
 联调时发现概览页只有一行指标文字，要做 4 张 KPI 卡片还缺 Python 项目数、Python 占比和 Python+LLM 交集。直接在前端写死数字会与筛选结果脱节。新增 `/api/kpis`，从 `study_repositories.csv` 按 `language` 和 `sample_topics` 聚合，双期可比数从 `snapshot_comparison.csv` 计算；浏览器验证结果为 2,000、1,000、961、151，与趋势页筛选 151 条的结果一致。
 
+## 6. 在线模式接入：本地证书与限流
+
+新增 GitHub 在线模式时，直接用 `requests` 请求 `api.github.com` 在当前 Windows 代理环境下报证书验证失败（unable to get local issuer certificate）。在线数据模块改用 `urllib3` 配合 `truststore` 读取系统证书库，同时保留 Windows 代理与排除规则；仍无法连接时，页面显示具体错误，不伪装成在线数据。未认证的 Search API 配额为每分钟 10 次，页面默认 20 秒刷新一次，并显示剩余配额；设置 `GITHUB_TOKEN` 可提高配额。浏览器验证：`/live` 能显示当前 `topic:llm` 的仓库总数和 Top 10，切换主题后榜单更新。
+
 课程项目的采集、清洗与联调使用 Codex 辅助。各阶段结果以实际 CSV、采集清单、浏览器验证和 Git 记录为依据。

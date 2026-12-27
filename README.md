@@ -1,6 +1,6 @@
 # GitHub AI 开源项目分析
 
-Python 课程大作业。项目从 8 个 GitHub AI 主题采集公开仓库信息，用 Pandas 清洗，用 Pyecharts 和 FastAPI 展示图表，并通过 WebSocket 回放已保存的排名数据。第五周完成了三页联调、KPI 卡片、视觉映射和时间轴轮播，并交付演示录屏。
+Python 课程大作业。项目从 8 个 GitHub AI 主题采集公开仓库信息，用 Pandas 清洗，用 Pyecharts 和 FastAPI 展示图表，并通过 WebSocket 回放已保存的排名数据。第五周完成了三页联调、KPI 卡片、视觉映射和时间轴轮播，并交付演示录屏；之后又补充了直接请求 GitHub Search API 的在线模式。
 
 ## 第五周定稿
 
@@ -34,8 +34,34 @@ GitHub 仓库页面不提交 `data/raw`、`data/processed` 和 `dashboard/genera
 | 概览 | 4 张 KPI 卡片、Star 排名、语言分布、主题覆盖与重叠，以及 WebSocket 排名回放 |
 | 技术趋势 | 按技术方向、语言、更新日期筛选，两期对比，视觉映射，时间轴自动轮播 |
 | 监控中心 | 点击「开始回放」，查看 WebSocket 接收条数、TPS 和 Star 滑动平均 |
+| 在线模式 | 直接请求 GitHub Search API，查看当前主题的实时 Top 10、仓库总数和配额；默认每 20 秒刷新 |
 
 正式展示批次包含 2,000 个不同仓库，两期共有 1,000 个仓库可以比较 Star；Python 项目 961 个，其中同时命中 llm 的 151 个。创建年份、许可证与 Star–Fork 散点使用 8 个详情样本。
+
+## 在线模式（GitHub API）
+
+在浏览器打开 `http://127.0.0.1:8000/live`。页面通过后端 WebSocket `/ws/live` 获取 GitHub Search API 当前快照，不读取固定批次，也不会改写 `data/` 里的数据。
+
+- 默认查询 `topic:llm`，按 Star 降序取前 10，可通过页面下拉框切换 8 个技术方向。
+- 默认每 20 秒刷新一次；未认证的 GitHub Search API 约有 10 次/分钟配额。
+- 页面显示 `total_count`、Top 1、Top 10 表和 ECharts 柱状图；配额、抓取时间和连接状态都会显示。
+- 需要网络。GitHub API 不可用时页面会显示具体错误，不会退回成一个看似在线的假数据；离线演示仍可从“监控中心”进入。
+- 可选环境变量：`GITHUB_TOKEN` 用于提高限流配额，`GITHUB_LIVE_TOPIC` 设置默认主题，`GITHUB_LIVE_INTERVAL` 设置刷新秒数。PowerShell 示例：
+
+```powershell
+$env:GITHUB_TOKEN = "你的 GitHub Token"
+.\start_demo.cmd
+```
+
+不要把 token 写进代码或提交到 Git。依赖中的 `truststore` 用于让请求使用 Windows 系统证书库；这比依赖某一台电脑的临时 CA 文件更适合课堂环境。
+
+在线模式检查：
+
+```powershell
+.\.venv\Scripts\python.exe tests\check_live.py
+```
+
+该检查会访问 GitHub API，需要网络。
 
 ## 数据与材料
 
@@ -62,6 +88,8 @@ GitHub 仓库页面不提交 `data/raw`、`data/processed` 和 `dashboard/genera
 ```powershell
 .\.venv\Scripts\python.exe tests\check_week5.py
 ```
+
+这个脚本不访问外网；在线模式的检查使用单独的 `tests\check_live.py`。
 
 ## 答辩和阶段材料
 

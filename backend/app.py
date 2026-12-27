@@ -1,12 +1,20 @@
 import asyncio
 import csv
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from .live_data import (
+    DEFAULT_TOPIC,
+    REFRESH_SECONDS,
+    LiveDataError,
+    fetch_live_snapshot,
+    normalize_topic,
+)
 from .stream_analysis import StreamAnalysis
 
 dashboard = Path(__file__).resolve().parents[1] / "dashboard"
@@ -33,9 +41,22 @@ def monitor():
     return FileResponse(dashboard / "monitor.html")
 
 
+@app.get("/live", include_in_schema=False)
+def live_page():
+    return FileResponse(dashboard / "live.html")
+
+
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/api/live")
+def live_summary(topic: str = "", force: bool = False):
+    try:
+        return fetch_live_snapshot(topic or DEFAULT_TOPIC, force=force)
+    except LiveDataError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
 
 
 @app.get("/api/study")
@@ -131,6 +152,50 @@ async def websocket_test(websocket: WebSocket):
     await websocket.accept()
     await websocket.send_text("WebSocket connection OK")
     await websocket.close()
+
+
+@app.websocket("/ws/live")
+async def websocket_live(websocket: WebSocket):
+    await websocket.accept()
+    raw_topic = websocket.query_params.get("topic") or DEFAULT_TOPIC
+    force_first = (websocket.query_params.get("force") or "").lower() in {"1", "true", "yes"}
+    try:
+        topic = normalize_topic(raw_topic)
+    except LiveDataError as error:
+        await websocket.send_json({
+            "type": "error",
+            "message": str(error),
+            "topic": raw_topic,
+            "fetched_at": datetime.now(timezone.utc).isoformat(),
+        })
+        await websocket.close(code=1008)
+        return
+
+    await websocket.send_json({
+        "type": "status",
+        "state": "connecting",
+        "topic": topic,
+        "interval_seconds": REFRESH_SECONDS,
+    })
+    first = True
+    try:
+        while True:
+            try:
+                snapshot = await asyncio.to_thread(
+                    fetch_live_snapshot, topic, force=(first and force_first)
+                )
+                await websocket.send_json(snapshot)
+            except LiveDataError as error:
+                await websocket.send_json({
+                    "type": "error",
+                    "message": str(error),
+                    "topic": topic,
+                    "fetched_at": datetime.now(timezone.utc).isoformat(),
+                })
+            first = False
+            await asyncio.sleep(REFRESH_SECONDS)
+    except WebSocketDisconnect:
+        return
 
 
 @app.websocket("/ws/replay")
