@@ -16,4 +16,8 @@
 
 列表页的 Fork 和创建日期为空。先检查字段覆盖，再按 8 个主题各选一个不同仓库低频读取详情，取得 8 对同页 Star 与 Fork。图表标注样本数量，跨批次 Fork 差值继续留空。
 
+## 5. 第五周 KPI 卡片的数据口径
+
+联调时发现概览页只有一行指标文字，要做 4 张 KPI 卡片还缺 Python 项目数、Python 占比和 Python+LLM 交集。直接在前端写死数字会与筛选结果脱节。新增 `/api/kpis`，从 `study_repositories.csv` 按 `language` 和 `sample_topics` 聚合，双期可比数从 `snapshot_comparison.csv` 计算；浏览器验证结果为 2,000、1,000、961、151，与趋势页筛选 151 条的结果一致。
+
 课程项目的采集、清洗与联调使用 Codex 辅助。各阶段结果以实际 CSV、采集清单、浏览器验证和 Git 记录为依据。

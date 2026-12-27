@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
   <title>GitHub AI 开源项目概览</title>
   <style>
     body {
@@ -15,6 +16,58 @@
     main {
       max-width: 1760px;
       margin: auto;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin: 20px 0 12px;
+    }
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      padding: 18px 20px 16px;
+      border: 1px solid #dbe4f0;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(24, 40, 65, 0.06);
+    }
+    .kpi-card::before {
+      content: "";
+      display: block;
+      width: 42px;
+      height: 4px;
+      margin-bottom: 14px;
+      border-radius: 4px;
+      background: #3f6fdf;
+    }
+    .kpi-card:nth-child(2)::before { background: #f0a23b; }
+    .kpi-card:nth-child(3)::before { background: #21a179; }
+    .kpi-card:nth-child(4)::before { background: #8b5fb7; }
+    .kpi-card p {
+      margin: 0;
+    }
+    .kpi-label {
+      color: #5c6c83;
+      font-size: 0.95rem;
+    }
+    .kpi-value {
+      margin-top: 4px !important;
+      color: #152846;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-note {
+      margin-top: 6px !important;
+      color: #6f7f95;
+      font-size: 0.85rem;
+    }
+    #overview-metrics {
+      margin: 0 0 16px;
+      color: #5c6c83;
+      font-size: 0.9rem;
     }
     .replay {
       margin-bottom: 16px;
@@ -75,21 +128,64 @@
       border-radius: 12px;
       background: white;
     }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>GitHub AI 开源项目概览</h1>
     <p><a href="/trends">技术趋势分析</a> · <a href="/monitor">WebSocket 监控中心</a></p>
+    <section id="kpi-grid" class="kpi-grid" aria-label="核心指标" aria-busy="true">
+      <article class="kpi-card">
+        <p class="kpi-label">去重仓库</p>
+        <p class="kpi-value" data-kpi="repositories">—</p>
+        <p class="kpi-note">固定演示批次</p>
+      </article>
+      <article class="kpi-card">
+        <p class="kpi-label">双期可比仓库</p>
+        <p class="kpi-value" data-kpi="paired">—</p>
+        <p class="kpi-note">按仓库网址匹配</p>
+      </article>
+      <article class="kpi-card">
+        <p class="kpi-label">Python 项目</p>
+        <p class="kpi-value" data-kpi="python">—</p>
+        <p class="kpi-note" id="python-share">占全部样本 —</p>
+      </article>
+      <article class="kpi-card">
+        <p class="kpi-label">Python + LLM</p>
+        <p class="kpi-value" data-kpi="python_llm">—</p>
+        <p class="kpi-note">同时命中语言与技术方向</p>
+      </article>
+    </section>
     <p id="overview-metrics" aria-live="polite"></p>
     <script>
-      fetch("/api/study").then(response => {
+      const kpiGrid = document.querySelector("#kpi-grid");
+      fetch("/api/kpis").then(response => {
         if (!response.ok) throw new Error();
         return response.json();
       }).then(data => {
+        const format = new Intl.NumberFormat("zh-CN");
+        for (const [key, value] of Object.entries(data)) {
+          const target = document.querySelector(`[data-kpi="${key}"]`);
+          if (!target || value === null || value === undefined) continue;
+          target.textContent = key === "python_share" ? `${Number(value).toFixed(2)}%` : format.format(value);
+        }
+        document.querySelector("#python-share").textContent =
+          `占全部样本 ${Number(data.python_share).toFixed(2)}%`;
+        const updated = data.active_30_days ?? "—";
+        const created = data.created_count ?? "—";
         document.querySelector("#overview-metrics").textContent =
-          `去重仓库 ${data.repositories.toLocaleString("zh-CN")}，采集前 30 天更新 ${data.active_30_days.toLocaleString("zh-CN")}，有创建日期的仓库 ${data.created_count}`;
-      }).catch(() => {});
+          `采集前 30 天更新 ${format.format(updated)} 个，有创建日期的仓库 ${format.format(created)} 个。`;
+        kpiGrid.setAttribute("aria-busy", "false");
+      }).catch(() => {
+        document.querySelector("#overview-metrics").textContent = "KPI 数据尚未生成，请从项目根目录运行演示入口。";
+        kpiGrid.setAttribute("aria-busy", "false");
+      });
     </script>
     <section class="replay" aria-labelledby="replay-title">
       <div class="replay-header">

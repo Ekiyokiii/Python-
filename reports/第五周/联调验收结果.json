@@ -1,0 +1,84 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "passed": 15,
+  "total": 15,
+  "results": [
+    {
+      "label": "首页 KPI 四张卡片",
+      "ok": true,
+      "detail": "{\"repositories\": \"2,000\", \"paired\": \"1,000\", \"python\": \"961\", \"python_llm\": \"151\"}"
+    },
+    {
+      "label": "Python 占比",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "首页 WebSocket 回放 5 条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "首页 WebSocket 完成提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "首页四张图表 iframe",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "label": "首页图表 canvas 已渲染",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "label": "趋势页筛选 Python + llm",
+      "ok": true,
+      "detail": "匹配 151 个仓库，按 Star 显示前 10 个。"
+    },
+    {
+      "label": "趋势页筛选榜单 10 条",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "label": "趋势页两期对比 1000 条",
+      "ok": true,
+      "detail": "成功匹配 1000 个仓库，其中 1000 个可比较 Star、0 个可比较 Fork。仅基线 0 个， 仅后续期 1000 个。"
+    },
+    {
+      "label": "趋势页六张图表 iframe",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "label": "趋势页图表 canvas 已渲染",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "label": "监控页 WebSocket 回放完成",
+      "ok": true,
+      "detail": "回放完成"
+    },
+    {
+      "label": "监控页收到 5 条",
+      "ok": true,
+      "detail": "已收到 5 条 · 1 TPS · Star 滑动平均 260352.2"
+    },
+    {
+      "label": "浏览器控制台无 error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "页面无未捕获异常",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "console_errors": [],
+  "page_errors": []
+}

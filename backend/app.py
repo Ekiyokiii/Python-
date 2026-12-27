@@ -1,5 +1,6 @@
 import asyncio
 import csv
+import json
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
@@ -43,6 +44,44 @@ def study_summary():
     if not summary.is_file():
         raise HTTPException(status_code=404, detail="请先运行演示入口")
     return FileResponse(summary, media_type="application/json")
+
+
+@app.get("/api/kpis")
+def overview_kpis():
+    summary_file = processed / "study_summary.json"
+    source = processed / "study_repositories.csv"
+    if not summary_file.is_file() or not source.is_file():
+        raise HTTPException(status_code=404, detail="请先运行演示入口")
+
+    summary = json.loads(summary_file.read_text(encoding="utf-8"))
+    python_count = 0
+    python_llm_count = 0
+    repositories = 0
+    with source.open(encoding="utf-8-sig", newline="") as file:
+        for row in csv.DictReader(file):
+            repositories += 1
+            language = (row.get("language") or "").casefold()
+            topics = {topic.casefold() for topic in (row.get("sample_topics") or "").split("|") if topic}
+            if language == "python":
+                python_count += 1
+                if "llm" in topics:
+                    python_llm_count += 1
+
+    paired = None
+    comparison = processed / "snapshot_comparison.csv"
+    if comparison.is_file():
+        with comparison.open(encoding="utf-8-sig", newline="") as file:
+            paired = sum(row.get("match_status") == "both" for row in csv.DictReader(file))
+
+    return {
+        "repositories": repositories,
+        "active_30_days": summary.get("active_30_days"),
+        "created_count": summary.get("created_count"),
+        "python": python_count,
+        "python_share": round(python_count / repositories * 100, 2) if repositories else 0,
+        "python_llm": python_llm_count,
+        "paired": paired,
+    }
 
 
 @app.get("/api/repositories")

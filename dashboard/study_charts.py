@@ -47,9 +47,19 @@ scatter.add_xaxis(paired["pair_stars"].tolist()).add_yaxis(
 )
 correlation = "Pearson r 未估计" if stats["pearson_r"] is None else f"Pearson r = {stats['pearson_r']:.3f}"
 configure(
-    scatter, "Star 与 Fork 样本散点", f"{len(paired)} 个详情样本 · {correlation}",
+    scatter, "Star 与 Fork 样本散点", f"{len(paired)} 个详情样本 · {correlation} · 颜色越暖 Star 越高",
     xaxis_opts=opts.AxisOpts(type_="value", name="Stars"),
     yaxis_opts=opts.AxisOpts(type_="value", name="Forks"),
+    visualmap_opts=opts.VisualMapOpts(
+        min_=int(paired["pair_stars"].min()),
+        max_=int(paired["pair_stars"].max()),
+        dimension=0,
+        is_calculable=True,
+        orient="horizontal",
+        pos_left="center",
+        pos_bottom="0%",
+        range_color=["#9ecbff", "#f0a23b", "#d94841"],
+    ),
 )
 scatter.render(str(output / "stars_forks.html"))
 
@@ -99,5 +109,5 @@ for low, high, label in intervals:
     bar = Bar().add_xaxis(best["repo_name"].tolist()).add_yaxis("Stars", best["stars"].tolist()).reversal_axis()
     configure(bar, "按近期更新时间查看 Star 排名", f"{label} · 区间内共 {len(subset)} 个仓库")
     timeline.add(bar, label)
-timeline.add_schema(is_auto_play=False, play_interval=1800)
+timeline.add_schema(is_auto_play=True, is_loop_play=True, play_interval=2200)
 timeline.render(str(output / "activity_timeline.html"))
